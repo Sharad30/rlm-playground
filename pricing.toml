@@ -1,0 +1,45 @@
+# pricing.toml — per-model Anthropic prices for rlm-lab's Meter.
+#
+# All numbers are USD per 1,000,000 tokens (per MTok).
+#
+# ┌─────────────────────────────────────────────────────────────────────────┐
+# │ ⚠️  VERIFY THESE BEFORE TRUSTING ANY COST NUMBER.                         │
+# │ Prices change and introductory rates expire. Re-check against            │
+# │ https://platform.claude.com/docs/en/pricing.md and update this file.     │
+# │ Values below were taken from the claude-api skill (cached 2026-06-24).   │
+# └─────────────────────────────────────────────────────────────────────────┘
+#
+# Field meaning (matches Anthropic `usage` accounting):
+#   input        -> usage.input_tokens                (uncached prompt remainder)
+#   output       -> usage.output_tokens
+#   cache_write  -> usage.cache_creation_input_tokens (5-minute ephemeral TTL = 1.25x input)
+#   cache_read   -> usage.cache_read_input_tokens     (0.1x input)
+#
+# NOTE: cache_write here is the 5-minute-TTL write price. A 1-hour TTL write is
+# 2x input (not modelled separately — we only use the default 5m ephemeral cache).
+
+[models."claude-sonnet-4-6"]
+input = 3.00
+output = 15.00
+cache_write = 3.75   # 1.25 x 3.00
+cache_read = 0.30    # 0.10 x 3.00
+
+[models."claude-haiku-4-5-20251001"]
+input = 1.00
+output = 5.00
+cache_write = 1.25   # 1.25 x 1.00
+cache_read = 0.10    # 0.10 x 1.00
+
+# Alias — the Models table lists both the bare alias and the dated full ID.
+[models."claude-haiku-4-5"]
+input = 1.00
+output = 5.00
+cache_write = 1.25
+cache_read = 0.10
+
+# Opus 4.8 included for convenience if the root model is ever swapped up-tier.
+[models."claude-opus-4-8"]
+input = 5.00
+output = 25.00
+cache_write = 6.25   # 1.25 x 5.00
+cache_read = 0.50    # 0.10 x 5.00

@@ -216,3 +216,8 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# rlm-lab
+references/
+runs/
+.env-example.local
